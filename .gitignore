@@ -1,0 +1,14 @@
+# Local application data and distribution output
+data/
+dist/
+*.zip
+
+# IDE and Windows files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+internal-docs/
