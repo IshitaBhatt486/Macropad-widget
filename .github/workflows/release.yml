@@ -1,0 +1,30 @@
+# Tests MacroPad on Windows, zips it, and attaches the zip to the release.
+# To publish: git tag v1.0.0 && git push origin v1.0.0
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        shell: powershell
+        run: ./tests/Run-Tests.ps1
+      - name: Zip
+        shell: powershell
+        run: ./scripts/Package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MacroPad
+          path: dist/MacroPad.zip
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" dist/MacroPad.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
