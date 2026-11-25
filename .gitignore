@@ -12,3 +12,15 @@ Thumbs.db
 Desktop.ini
 
 internal-docs/
+
+# Local notes, art-builder scripts and scratch files
+context.md
+
+# Internal notes
+CONTEXT.md
+notes.md
+notes.txt
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
